@@ -5,33 +5,78 @@
       <div class="hero-copy">
         <p class="crumbs" data-enter><a href="index.html">Home</a><span>/</span>How it works</p>
         <h1 data-split>Simple to reason about. <span class="grad-text">Hard to get round.</span></h1>
-        <p class="lead" data-enter style="--d: 0.45s">An application decides. A service enforces. An agent guards the session. The firewall built into Windows carries the network policy.</p>
+        <p class="lead" data-enter style="--d: 0.45s">On every PC, a service enforces, an agent guards the session, and the firewall built into Windows carries the network policy. What tells them what to do is the edition: the CSVCOP application on the PC, or a server on your network.</p>
       </div>
     </div>
   </section>
 
-  <!-- Architecture -->
+  <nav class="segnav" aria-label="On this page">
+    <div class="container seg">
+      <div class="seg-inner" data-seg>
+        <span class="thumb" aria-hidden="true"></span>
+        <a href="#on-the-pc">On every PC</a>
+        <a href="#network-edition" data-mod="n">From a server</a>
+        <a href="#change" data-mod="c">Making a change</a>
+        <a href="#compliance" data-mod="c">Compliance</a>
+        <a href="#deployment" data-mod="c">Deployment</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- On every PC: the parts, and the cycle that holds them (one stop of the switch above) -->
+  <div id="on-the-pc">
   <section class="section">
     <div class="container">
       <div class="head">
-        <span class="pill" data-reveal="up"><span class="dot"></span>Architecture</span>
+        <span class="pill" data-reveal="up"><span class="dot"></span>On every PC</span>
         <h2 data-split>Four parts, one source of truth</h2>
-        <p data-reveal="up">They never call each other: they meet only in encrypted files that the service protects.</p>
+        <p data-reveal="up">They never call each other: they share encrypted settings that the service protects. Three parts are the same in both editions; the one that decides is not.</p>
       </div>
-      <div class="arch" data-reveal="zoom">
-        <svg class="lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#3d7be0"/><stop offset="1" stop-color="#17a398"/></linearGradient></defs>
-          <path class="flow" vector-effect="non-scaling-stroke" d="M180 105 C 330 105, 340 210, 470 210"/>
-          <path class="flow slow" vector-effect="non-scaling-stroke" d="M530 210 C 660 210, 670 105, 820 105"/>
-          <path class="flow" vector-effect="non-scaling-stroke" d="M180 315 C 330 315, 340 210, 470 210"/>
-          <path class="flow slow" vector-effect="non-scaling-stroke" d="M833 140 L 833 280"/>
-        </svg>
-        <div class="arch-grid">
-          <div class="node" style="grid-column: 1; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><h3>CSVCOP application</h3><p>Administrators choose the controls and the rules.</p><small>21Part11.exe</small></div>
-          <div class="node hub"><span class="ic"><svg class="i i-lg"><use href="#i-database"/></svg></span><h3>Encrypted masters &amp; logs</h3><p>Controls, users, USB list, network policy, licence. Machine-bound, written only by SYSTEM and administrators.</p><small>C:\ProgramData\CsvCop</small></div>
-          <div class="node" style="grid-column: 3; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>Watchdog service</h3><p>Runs as SYSTEM before sign-in; holds everything in place.</p><small>CsvCopWatchdog.exe</small></div>
-          <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent</h3><p>In every signed-in session: keys, clipboard, drag, rename.</p><small>CsvCopAgent.exe</small></div>
-          <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; firewall</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; Windows Firewall</small></div>
+      <div class="tabs" data-tabs="edition">
+        <div class="tabs-bar" data-reveal="up">
+          <div class="tab-list" role="tablist" aria-label="Edition">
+            <span class="thumb" aria-hidden="true"></span>
+            <button class="tab" type="button" role="tab" id="arch-tab-pc" aria-controls="arch-pc" aria-selected="true" data-key="pc" data-mod="s"><svg class="i i-sm"><use href="#i-monitor"/></svg>Standalone edition</button>
+            <button class="tab" type="button" role="tab" id="arch-tab-server" aria-controls="arch-server" aria-selected="false" data-key="server" data-mod="n"><svg class="i i-sm"><use href="#i-server"/></svg>Network Edition</button>
+          </div>
+        </div>
+        <div data-reveal="zoom">
+          <div class="tab-panel" role="tabpanel" id="arch-pc" aria-labelledby="arch-tab-pc">
+            <div class="arch">
+              <svg class="lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#3d7be0"/><stop offset="1" stop-color="#17a398"/></linearGradient></defs>
+                <path class="flow" vector-effect="non-scaling-stroke" d="M180 105 C 330 105, 340 210, 470 210"/>
+                <path class="flow slow" vector-effect="non-scaling-stroke" d="M530 210 C 660 210, 670 105, 820 105"/>
+                <path class="flow" vector-effect="non-scaling-stroke" d="M180 315 C 330 315, 340 210, 470 210"/>
+                <path class="flow slow" vector-effect="non-scaling-stroke" d="M833 140 L 833 280"/>
+              </svg>
+              <div class="arch-grid">
+                <div class="node c" style="grid-column: 1; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><h3>CSVCOP application</h3><p>The PC&rsquo;s administrators choose the controls and the rules, and sign each change.</p><small>21Part11.exe</small></div>
+                <div class="node hub"><span class="ic"><svg class="i i-lg"><use href="#i-database"/></svg></span><h3>Settings &amp; logs</h3><p>Controls, users, USB list, network policy and licence: encrypted, machine-bound, writable only by SYSTEM and administrators. Logs in plain text; key events also in the Windows Event Log.</p><small>C:\ProgramData\CsvCop</small></div>
+                <div class="node" style="grid-column: 3; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-shield"/></svg></span><h3>Watchdog service</h3><p>Runs as SYSTEM before sign-in; holds everything in place.</p><small>CsvCopWatchdog.exe</small></div>
+                <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent</h3><p>In every signed-in session: keys, clipboard, drag, rename.</p><small>CsvCopAgent.exe</small></div>
+                <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; firewall</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; Windows Firewall</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="arch-server" aria-labelledby="arch-tab-server" hidden>
+            <div class="arch n">
+              <svg class="lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="flowGradN" x1="0" x2="1"><stop offset="0" stop-color="#7366f0"/><stop offset="1" stop-color="#17a398"/></linearGradient></defs>
+                <path class="flow" vector-effect="non-scaling-stroke" d="M180 105 C 330 105, 340 210, 470 210"/>
+                <path class="flow slow" vector-effect="non-scaling-stroke" d="M530 210 C 660 210, 670 105, 820 105"/>
+                <path class="flow" vector-effect="non-scaling-stroke" d="M180 315 C 330 315, 340 210, 470 210"/>
+                <path class="flow slow" vector-effect="non-scaling-stroke" d="M833 140 L 833 280"/>
+              </svg>
+              <div class="arch-grid">
+                <div class="node n" style="grid-column: 1; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>The server, through the agent</h3><p>The group&rsquo;s policy arrives signed; the agent checks the signature, writes it down and reports back.</p><small>CsvCopAgent service</small></div>
+                <div class="node hub"><span class="ic"><svg class="i i-lg"><use href="#i-database"/></svg></span><h3>Settings &amp; logs</h3><p>Controls, USB list, network policy and licence, as the server published them: encrypted and machine-bound. Logs in plain text; events also go to the server.</p><small>C:\ProgramData\CsvCop Agent</small></div>
+                <div class="node" style="grid-column: 3; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-shield"/></svg></span><h3>The same watchdog</h3><p>Inside the agent service: runs as SYSTEM before sign-in, holds everything in place.</p><small>CsvCopAgent service</small></div>
+                <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent &amp; tray</h3><p>Keys, clipboard, drag and rename in every session; the tray shows the PC&rsquo;s state, with Sync now.</p><small>In every signed-in session</small></div>
+                <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; firewall</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; Windows Firewall</small></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -52,7 +97,7 @@
         <div class="core"><b>30 s</b><span>every cycle</span></div>
       </div>
       <div>
-        <span class="pill" data-reveal="up"><span class="dot"></span>The 30-second cycle</span>
+        <span class="pill" data-reveal="up"><span class="dot"></span>The 30-second cycle &middot; both editions</span>
         <h2 data-split style="margin: 18px 0 22px;">What the watchdog does, every half minute</h2>
         <ol class="cycle-list" data-stagger>
           <li><span class="n">1</span><span><b>Heartbeat</b>A dated line proves the service is alive.</span></li>
@@ -62,28 +107,91 @@
           <li class="b"><span class="n">5</span><span><b>Network policy</b>The firewall is held to the policy; refusals recorded.</span></li>
           <li><span class="n">6</span><span><b>Backup</b>The protected copy of the master is refreshed.</span></li>
         </ol>
+        <p class="cycle-note" data-reveal="up"><svg class="i"><use href="#i-server"/></svg><span>In the Network Edition the agent runs the same cycle. It also reports to the server whenever something changes, and listens for the next publication.</span></p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- From one server -->
+  <section class="section tint n" id="network-edition">
+    <div class="container">
+      <div class="head">
+        <span class="pill n" data-reveal="up"><span class="dot"></span>Network Edition &middot; from one server</span>
+        <h2 data-split>A server on your network. An agent on every PC.</h2>
+        <p data-reveal="up">The server is a web application you run yourself; staff use it in any browser. The agents reach it over your own network, and nothing goes to the internet.</p>
+      </div>
+      <div class="topo" data-reveal="zoom">
+        <div class="node"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><h3>The PCs</h3><p>The CSVCOP agent enforces, heals, records and reports. If the server is away, it keeps the last policy.</p><small>CsvCopAgent.msi</small></div>
+        <div class="topo-link" aria-hidden="true"><span class="lbl">signed policies &middot; reports</span></div>
+        <div class="node hub n"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>CSVCOP server</h3><p>Groups, policies, publications, protection, history. Staff sign in with a password and an authenticator app.</p><small>A server on your network &middot; any browser</small></div>
+        <div class="topo-link" aria-hidden="true"><span class="lbl">activation, optional</span></div>
+        <div class="node c"><span class="ic"><svg class="i i-lg"><use href="#i-key"/></svg></span><h3>Licensing portal</h3><p>Issues each PC&rsquo;s licence key: online from the server, or offline by pasting.</p><small>Online, or never</small></div>
+      </div>
+      <div class="steps four n" data-stagger style="margin-top: clamp(56px, 7vw, 84px);">
+        <span class="fill" aria-hidden="true"></span>
+        <div class="step n"><span class="num">01</span><h3>Install the agent</h3><p>One MSI with the server&rsquo;s address: by hand, or silently through SCCM, Intune or a Group Policy script.</p></div>
+        <div class="step n"><span class="num">02</span><h3>Group the PCs</h3><p>Each PC registers by itself and appears on the server. Activate it, and put it in its group.</p></div>
+        <div class="step n"><span class="num">03</span><h3>Publish, signed</h3><p>The group&rsquo;s controls and rules go out with your signature. The PCs apply them within seconds.</p></div>
+        <div class="step n"><span class="num">04</span><h3>Watch and prove</h3><p>Every PC&rsquo;s state on one page; every change, exception and refusal in one chained history.</p></div>
+      </div>
+      <div class="cards three n" data-stagger style="margin-top: clamp(56px, 7vw, 84px);">
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-wifi-off"/></svg></span><h3>Away from the server</h3><p>Each PC keeps enforcing the last policy it applied, records locally, and reports when the server is back.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Built to stay in reach</h3><p>CSVCOP writes its own network rules around each PC&rsquo;s connection to its server, so its policies are designed never to cut a PC off.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-key"/></svg></span><h3>Signed both ways</h3><p>Every request from a PC is signed with a key that never leaves it; every policy is signed by the server.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Making a change, in each edition -->
+  <section class="section" id="change">
+    <div class="container">
+      <div class="head">
+        <span class="pill" data-reveal="up"><span class="dot"></span>Making a change</span>
+        <h2 data-split>Signed off, applied, and on record</h2>
+        <p data-reveal="up">Who can change the lockdown, and how a change reaches the PC, in each edition.</p>
+      </div>
+      <div class="tracks" data-stagger>
+        <article class="track">
+          <div class="track-head"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><div><small>Standalone edition</small><h3>On the PC</h3></div></div>
+          <ol class="track-steps">
+            <li><span class="n">1</span><div><b>Sign in</b><p>A CSVCOP administrator signs in to the application on the PC.</p></div></li>
+            <li><span class="n">2</span><div><b>Change and sign</b><p>Switch controls or rules, re-enter the password and give a reason.</p></div></li>
+            <li><span class="n">3</span><div><b>In force, on record</b><p>Applied at once and logged. A tightening network change stays provisional for five minutes, until it is committed.</p></div></li>
+          </ol>
+        </article>
+        <article class="track n">
+          <div class="track-head"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><div><small>Network Edition</small><h3>From the server</h3></div></div>
+          <ol class="track-steps">
+            <li><span class="n">1</span><div><b>Edit the group&rsquo;s policy</b><p>Staff change a group&rsquo;s controls or rules in a browser; nothing reaches a PC yet.</p></div></li>
+            <li><span class="n">2</span><div><b>Publish, signed</b><p>The page shows what changes and which PCs get it. Password, authenticator code and a reason sign it.</p></div></li>
+            <li><span class="n">3</span><div><b>In force on every PC</b><p>Applied within seconds and reported back. A tightening network change stays provisional until it is committed on the server, or every PC goes back.</p></div></li>
+          </ol>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- Part 11 -->
-  <section class="section" id="compliance">
+  <section class="section soft" id="compliance">
     <div class="container">
       <div class="head">
-        <span class="pill" data-reveal="up"><span class="dot"></span><span><span class="nb">21 CFR Part 11</span> &middot; &sect; 11.10</span></span>
+        <span class="pill" data-reveal="up"><span class="dot"></span><span><span class="nb">21 CFR Part 11</span> &middot; &sect; 11.10, &sect; 11.50, &sect; 11.70</span></span>
         <h2 data-split>Requirement by requirement</h2>
-        <p data-reveal="up">What CSVCOP provides. Your validation, training and SOPs stay yours.</p>
+        <p data-reveal="up">What CSVCOP provides, and in which edition. Your validation, training and SOPs stay yours.</p>
       </div>
-      <div class="table-card map-table" data-reveal="zoom">
+      <div class="table-card map-table eds" data-reveal="zoom">
         <table>
-          <thead><tr><th>Requirement</th><th>How CSVCOP helps</th><th>Module</th></tr></thead>
+          <thead><tr><th>Requirement</th><th>How CSVCOP helps</th><th>Edition</th></tr></thead>
           <tbody>
-            <tr><td>Protection of records <span class="ref">(c)</span></td><td>Encrypted, machine-bound masters; only named programs may send data off the PC.</td><td><span class="tag-a">Part 11</span> <span class="tag-b">Micro-seg.</span></td></tr>
-            <tr><td>Limited access <span class="ref">(d)</span></td><td>Windows policy and password-policy accounts; incoming connections can be refused.</td><td><span class="tag-a">Part 11</span> <span class="tag-b">Micro-seg.</span></td></tr>
-            <tr><td>Audit trails <span class="ref">(e)</span></td><td>Every change, tamper event, blocked attempt and refused connection, with the account.</td><td><span class="tag-a">Part 11</span> <span class="tag-b">Micro-seg.</span></td></tr>
-            <tr><td>Operational checks <span class="ref">(f)</span></td><td>Controls and firewall rules put back every 30 seconds.</td><td><span class="tag-a">Part 11</span> <span class="tag-b">Micro-seg.</span></td></tr>
-            <tr><td>Authority checks <span class="ref">(g)</span></td><td>Only CSVCOP administrators change the lockdown, re-entering their password.</td><td><span class="tag-a">Part 11</span></td></tr>
-            <tr><td>Device checks <span class="ref">(h)</span></td><td>USB storage allowed by hardware identity, or not at all.</td><td><span class="tag-a">Part 11</span></td></tr>
+            <tr><td>Protection of records <span class="ref">11.10 (c)</span></td><td>Encrypted, machine-bound masters; only named programs may send data off the PC.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Limited access <span class="ref">11.10 (d)</span></td><td>Windows policy and password-policy accounts; incoming connections can be refused. On the server, staff sign in with a password and an authenticator app, and five wrong attempts lock the account.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Audit trails <span class="ref">11.10 (e)</span></td><td>Every change, tamper event, blocked attempt and refused connection, with the account. The server keeps one hash-chained history of every PC; verifying the chain shows that nothing was altered.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Operational checks <span class="ref">11.10 (f)</span></td><td>Controls and firewall rules put back every 30 seconds.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Authority checks <span class="ref">11.10 (g)</span></td><td>Only CSVCOP administrators change the lockdown, re-entering their password; on the server, only staff accounts publish.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Device checks <span class="ref">11.10 (h)</span></td><td>USB storage allowed by hardware identity, or not at all.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Signature manifestation <span class="ref">11.50</span></td><td>Each publication records the signer&rsquo;s name, the date and time, and the meaning: published, or committed, with the reason given.</td><td><span class="tag-n">Network</span></td></tr>
+            <tr><td>Signature and record linking <span class="ref">11.70</span></td><td>The signature is kept with the publication it signs, in the same chained trail.</td><td><span class="tag-n">Network</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -91,17 +199,30 @@
   </section>
 
   <!-- Deployment -->
-  <section class="section soft">
+  <section class="section" id="deployment">
     <div class="container">
       <div class="head">
         <span class="pill" data-reveal="up"><span class="dot"></span>Deployment</span>
-        <h2 data-split>One installer, modest needs</h2>
+        <h2 data-split>Modest needs, in either edition</h2>
+        <p data-reveal="up">The PCs need the same in both. The Network Edition adds one server of your own.</p>
       </div>
-      <div class="cards" data-stagger>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><h3>Windows 7 SP1 to 11</h3><p>32- or 64-bit.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-layers"/></svg></span><h3>.NET Framework 4.5+</h3><p>Built into Windows 8 and later.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-package"/></svg></span><h3>One MSI per PC</h3><p>Administrator rights to install.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-wifi-off"/></svg></span><h3>No network needed</h3><p>Not to run, not to activate.</p></div>
+      <div class="tracks" data-stagger>
+        <article class="track">
+          <div class="track-head"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><div><small>Standalone edition</small><h3>The PC</h3></div></div>
+          <ul class="track-list">
+            <li><svg class="i"><use href="#i-check"/></svg><span><b>Windows 7 SP1 to 11</b>32- or 64-bit, with .NET Framework 4.5 or later, built into Windows 8 and later.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span><b>One MSI per PC</b>Installed with administrator rights; an update installs over the old version.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span><b>Nothing else</b>No server, no domain, no internet: not to run, not to activate.</span></li>
+          </ul>
+        </article>
+        <article class="track n">
+          <div class="track-head"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><div><small>Network Edition</small><h3>The PCs and a server</h3></div></div>
+          <ul class="track-list">
+            <li><svg class="i"><use href="#i-check"/></svg><span><b>The server</b>A Windows server on your network, with .NET 10 and MySQL 8. Installed by us or by your IT.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span><b>The PCs</b>As for the standalone. The agent&rsquo;s MSI by hand, or silently through SCCM, Intune, PDQ Deploy or a Group Policy script; updates keep every setting.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span><b>The network</b>The PCs reach the server on one port, HTTPS recommended. Staff use any current browser. No internet, no domain needed.</span></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>

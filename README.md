@@ -4,6 +4,7 @@ The CSVCOP marketing site, redesigned, for review before it replaces the live on
 
 - **Pages:** Home, Products, How it works, Features, Pricing, FAQ, Contact, and a 404 page, linked only to each other.
 - **The two modules side by side:** 21 CFR Part 11 Controls (blue) and Micro-segmentation (teal), with equal weight.
+- **The two editions on every page** (4 Nov 2026): the Standalone edition on each PC (ink) and the Network Edition (violet), which runs the same modules from one server. Where the two differ, they stand side by side or behind one switch, "On the PC / On the server". The server's real pages come from a sample fleet of ten PCs.
 - **Real screens of the CSVCOP application**, shown in 3D:
   - a hero whose windows straighten as you scroll;
   - a rotating carousel;

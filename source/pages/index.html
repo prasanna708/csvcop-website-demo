@@ -6,25 +6,27 @@
       <div class="hero-copy">
         <span class="pill" data-enter style="--d: 0.05s"><span class="dot"></span><span><span class="nb">21 CFR Part 11</span> Controls + Micro-segmentation</span></span>
         <h1 data-split>Every control enforced. <span class="grad-text">Every connection decided.</span></h1>
-        <p class="lead" data-enter style="--d: 0.5s">CSVCOP locks laboratory Windows workstations down, decides what they may talk to, and proves it to your auditor. Fully offline.</p>
+        <p class="lead" data-enter style="--d: 0.5s">CSVCOP locks laboratory Windows workstations down, decides what they may talk to, and proves it to your auditor. Run it on each PC, or for the whole laboratory from one server.</p>
         <div class="hero-actions" data-enter style="--d: 0.65s">
           <a class="btn btn-primary btn-lg" href="products.html">Explore the products <svg class="i arrow"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-glass btn-lg" href="contact.html">Book a demo</a>
         </div>
         <ul class="trust" data-enter style="--d: 0.8s">
           <li><svg class="i i-sm"><use href="#i-check"/></svg>Built for <span class="nb">21 CFR Part 11</span></li>
-          <li><svg class="i i-sm"><use href="#i-check"/></svg>Works fully offline</li>
+          <li><svg class="i i-sm"><use href="#i-check"/></svg>Standalone or Network Edition</li>
+          <li><svg class="i i-sm"><use href="#i-check"/></svg>No internet needed</li>
           <li><svg class="i i-sm"><use href="#i-check"/></svg>Windows 7 SP1 to 11</li>
         </ul>
       </div>
       <div class="stage" data-stage data-enter="stage" style="--d: 0.55s">
         <div class="stage-glow" aria-hidden="true"></div>
         <div class="stage-inner">
-          [[screen file="configure-controls" class="side left" zoom="no" alt="Configure Controls"]]
-          [[screen file="ms-rules" class="side right" zoom="no" alt="Micro-segmentation rules"]]
+          [[screen file="ne-dashboard" class="side left" zoom="no" alt="The Network Edition server: every PC at a glance"]]
+          [[screen file="ms-rules" class="side right" zoom="no" alt="Micro-segmentation rules on the PC"]]
           [[screen file="dashboard" class="main" eager="yes" alt="The CSVCOP dashboard of a protected HPLC workstation"]]
           <div class="chip c1"><span class="ic"><svg class="i"><use href="#i-refresh"/></svg></span><span><b>Healed in 30 s</b><small>Task Manager put back and logged</small></span></div>
           <div class="chip c2"><span class="ic"><svg class="i"><use href="#i-share"/></svg></span><span><b>Connection refused</b><small>updater.exe &rarr; internet, recorded</small></span></div>
+          <div class="chip c3"><span class="ic"><svg class="i"><use href="#i-server"/></svg></span><span><b>Published, signed</b><small>the HPLC group had it in seconds</small></span></div>
         </div>
       </div>
     </div>
@@ -42,7 +44,7 @@
       <div class="head">
         <span class="pill" data-reveal="up"><span class="dot"></span>The products</span>
         <h2 data-split>Two modules. One protected workstation.</h2>
-        <p data-reveal="up">Lock the workstation down. Decide what it may talk to. Same installer, same licence key.</p>
+        <p data-reveal="up">Lock the workstation down. Decide what it may talk to. Both modules come in both editions.</p>
       </div>
       <div class="duo" data-stagger>
 [[mod-card-a]]
@@ -51,17 +53,33 @@
     </div>
   </section>
 
-  <!-- The product, in 3D -->
+[[editions]]
+
+  <!-- The product, in 3D: on the PC, or on the server -->
   <section class="section dark" id="tour">
     <div class="aurora" aria-hidden="true"><i></i><i></i></div>
     <div class="container">
       <div class="head">
         <span class="pill" data-reveal="up"><span class="dot"></span>See it in the product</span>
-        <h2 data-split>Real screens. Real workstation.</h2>
-        <p data-reveal="up">Both modules on one laboratory PC. Click the screen in front to see it full size.</p>
+        <h2 data-split>Real screens. Real laboratory.</h2>
+        <p data-reveal="up">The application on one PC, and the server running ten. Click the screen in front to see it full size.</p>
       </div>
-      <div data-reveal="tilt">
-        [[carousel items="dashboard|a|Dashboard|Compliance, alerts and the network at a glance.||ms-observed-traffic|b|Observed traffic|What the PC really talks to, allowed and blocked.||configure-controls|a|Configure Controls|97 numbered controls, each switched on by itself.||ms-rules|b|Rules|By program, address, port and protocol, with schedules.||usb-control|a|USB Control|Only the devices your instruments need.||ms-restrictions|b|Restrictions|In force at once, five minutes to commit.||report-control-changes|a|Control Change History|Who changed what, when and why.||report-network-activity|b|Micro-segmentation Activity|Every refused connection, on record."]]
+      <div class="tabs" data-tabs="edition">
+        <div class="tabs-bar" data-reveal="up">
+          <div class="tab-list" role="tablist" aria-label="Edition">
+            <span class="thumb" aria-hidden="true"></span>
+            <button class="tab" type="button" role="tab" id="tour-tab-pc" aria-controls="tour-pc" aria-selected="true" data-key="pc" data-mod="s"><svg class="i i-sm"><use href="#i-monitor"/></svg>On the PC <small>Standalone</small></button>
+            <button class="tab" type="button" role="tab" id="tour-tab-server" aria-controls="tour-server" aria-selected="false" data-key="server" data-mod="n"><svg class="i i-sm"><use href="#i-server"/></svg>On the server <small>Network Edition</small></button>
+          </div>
+        </div>
+        <div data-reveal="tilt">
+          <div class="tab-panel" role="tabpanel" id="tour-pc" aria-labelledby="tour-tab-pc">
+            [[carousel items="dashboard|a|Dashboard|Compliance, alerts and the network at a glance.||ms-observed-traffic|b|Observed traffic|What the PC really talks to, allowed and blocked.||configure-controls|a|Configure Controls|97 numbered controls, each switched on by itself.||ms-rules|b|Rules|By program, address, port and protocol, with schedules.||usb-control|a|USB Control|Only the devices your instruments need.||ms-restrictions|b|Restrictions|In force at once, five minutes to commit.||report-control-changes|a|Control Change History|Who changed what, when and why.||report-network-activity|b|Micro-segmentation Activity|Every refused connection, on record."]]
+          </div>
+          <div class="tab-panel" role="tabpanel" id="tour-server" aria-labelledby="tour-tab-server" hidden>
+            [[carousel label="Pages of the CSVCOP Network Edition server" items="ne-dashboard|n|Dashboard|Ten PCs: protected, online, needing attention.||ne-machines|n|Machines|Every PC, its group, its protection and its agent.||ne-policies|a|Control policies|One per group: which controls, which USB devices.||ne-policy-publish|a|Publish|What changes, who gets it, and your signature.||ne-network-rules|b|Network rules|A network policy per group, rule by rule.||ne-publication|b|A provisional change|In force on every PC on trial: commit it, or they all go back.||ne-observed|b|Observed traffic|What the group's PCs really connect to.||ne-history|n|History|Everything that happened, chained; verify the chain."]]
+          </div>
+        </div>
       </div>
       <div class="stats" data-stagger style="margin-top: clamp(64px, 8vw, 96px);">
         <div class="stat"><b data-count="97">97</b><span>security controls</span></div>
@@ -72,20 +90,35 @@
     </div>
   </section>
 
-  <!-- Three steps -->
-  <section class="section">
+  <!-- How it works, in each edition -->
+  <section class="section" id="how">
     <div class="container">
       <div class="head">
         <span class="pill" data-reveal="up"><span class="dot"></span>How it works</span>
         <h2 data-split>From a fresh PC to audit-ready</h2>
+        <p data-reveal="up">The same three moves in either edition. What changes is where you make them.</p>
       </div>
-      <div class="steps" data-stagger>
-        <span class="fill" aria-hidden="true"></span>
-        <div class="step"><span class="num">01</span><h3>Install and activate</h3><p>One MSI per workstation, and a licence key bound to it. No internet.</p></div>
-        <div class="step b"><span class="num">02</span><h3>Lock down and segment</h3><p>Switch on the controls your SOP asks for, then the rules learning mode suggests.</p></div>
-        <div class="step"><span class="num">03</span><h3>Prove it</h3><p>Reports to PDF: the controls, every change, every refused connection.</p></div>
+      <div class="tracks" data-stagger>
+        <article class="track">
+          <div class="track-head"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><div><small>Standalone edition</small><h3>On each PC</h3></div></div>
+          <ol class="track-steps">
+            <li><span class="n">1</span><div><b>Install and activate</b><p>One MSI on the PC, and a licence key bound to its hardware, pasted in. No internet.</p></div></li>
+            <li><span class="n">2</span><div><b>Lock down and segment</b><p>Switch on the controls your SOP asks for, then the rules learning mode suggests, in the CSVCOP application.</p></div></li>
+            <li><span class="n">3</span><div><b>Prove it</b><p>Reports to PDF from the PC, with your logo and the Equipment ID.</p></div></li>
+          </ol>
+          <div class="track-foot"><small>Best for one to a few PCs, and rooms that are never connected</small></div>
+        </article>
+        <article class="track n">
+          <div class="track-head"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><div><small>Network Edition</small><h3>From one server</h3></div></div>
+          <ol class="track-steps">
+            <li><span class="n">1</span><div><b>Install the agent</b><p>One MSI with the server&rsquo;s address, by hand or silently on hundreds of PCs. Each PC registers itself; activate it from the server.</p></div></li>
+            <li><span class="n">2</span><div><b>Group and publish</b><p>Put the PCs in groups, give each group its controls and rules, and publish them signed. The PCs apply them within seconds.</p></div></li>
+            <li><span class="n">3</span><div><b>Watch and prove</b><p>Every PC&rsquo;s state on one page; every change, exception and refusal in one chained history.</p></div></li>
+          </ol>
+          <div class="track-foot"><small>Best for many PCs, several laboratories, one place to look</small></div>
+        </article>
       </div>
-      <p class="note"><a class="link" href="overview.html">How it works <svg class="i"><use href="#i-arrow"/></svg></a></p>
+      <p class="note"><a class="link" href="overview.html">How it works, in detail <svg class="i"><use href="#i-arrow"/></svg></a></p>
     </div>
   </section>
 
@@ -95,12 +128,15 @@
       <div class="head">
         <span class="pill" data-reveal="up"><span class="dot"></span>Compliance</span>
         <h2 data-split>Built for what <span class="nb">21 CFR Part 11</span> asks you to show</h2>
+        <p data-reveal="up">On every PC in both editions; the Network Edition&rsquo;s server adds the signatures and one trail for them all.</p>
       </div>
-      <div class="cards" data-stagger>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-lock"/></svg></span><h3>Limited access</h3><p>Windows policy, and CSVCOP accounts with a password policy.</p><span class="ref">&sect; 11.10 (d)</span></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>Audit trails</h3><p>Every change, tamper event and refused connection, with the account.</p><span class="ref">&sect; 11.10 (e)</span></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Operational checks</h3><p>Controls and firewall rules put back every 30 seconds.</p><span class="ref">&sect; 11.10 (f)</span></div>
+      <div class="cards three" data-stagger>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-lock"/></svg></span><h3>Limited access</h3><p>Windows policy, and CSVCOP accounts with a password policy. Staff on the server sign in with an authenticator app too.</p><span class="ref">&sect; 11.10 (d)</span></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>Audit trails</h3><p>Every change, tamper event and refused connection, with the account. On the server, one hash-chained history.</p><span class="ref">&sect; 11.10 (e)</span></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Operational checks</h3><p>Controls and firewall rules put back every 30 seconds, on every PC.</p><span class="ref">&sect; 11.10 (f)</span></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-user-check"/></svg></span><h3>Authority checks</h3><p>Only CSVCOP administrators change the lockdown, re-entering their password; on the server, only staff publish.</p><span class="ref">&sect; 11.10 (g)</span></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-drive"/></svg></span><h3>Device checks</h3><p>USB storage allowed by hardware identity, or not at all.</p><span class="ref">&sect; 11.10 (h)</span></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-edit"/></svg></span><h3>Electronic signatures</h3><p>Every publication signed: the name, the date and time, the meaning and the reason, linked to what it signs.</p><span class="ref">&sect; 11.50 &middot; &sect; 11.70</span> <span class="tag-n">Network Edition</span></div>
       </div>
       <p class="note"><a class="link" href="overview.html#compliance">Requirement by requirement <svg class="i"><use href="#i-arrow"/></svg></a></p>
     </div>

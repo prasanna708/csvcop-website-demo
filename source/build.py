@@ -6,8 +6,12 @@ shell.html is the frame of every page; pages/*.html are the pages' contents; par
 used on more than one page, written into a page as [[name]]. Three more shortcuts:
 
     [[screen file="ms-rules" alt="..." class="light" eager="yes"]]          a real screen in a window
-    [[carousel class="light" items="file|a|Title|Text||file|b|Title|Text"]]  the 3D carousel (a/b = module)
+    [[carousel class="light" label="..." items="file|a|Title|Text||file|b|Title|Text"]]
+                                                                            the 3D carousel (a/b = the module a screen belongs to,
+                                                                            n = a server page about every PC)
     [[stack items="file|Title||file|Title"]]                                a stack of screens that deals itself
+    A screen whose file starts with "ne-" is a page of the Network Edition server: its window says "CSVCOP Network
+    Edition" wherever it appears (a screen, a carousel or a stack), so PC and server screens can be mixed.
 """
 import os, re, html
 
@@ -16,20 +20,22 @@ OUT = os.path.dirname(HERE)
 
 PAGES = [
     ('index', 'CSVCOP: 21 CFR Part 11 Controls and Micro-segmentation for laboratory workstations',
-     'Lock laboratory Windows workstations down, decide what they may talk to, and prove it to your auditor. Fully offline.'),
-    ('products', 'Products · CSVCOP', 'Two modules for one workstation: 21 CFR Part 11 Controls and Micro-segmentation.'),
-    ('overview', 'How it works · CSVCOP', 'An application decides, a service enforces, an agent guards the session, and Windows Firewall carries the network policy.'),
-    ('features', 'Features · CSVCOP', 'What each CSVCOP module does, at a glance: the 97 controls, self-healing, USB, and every part of Micro-segmentation.'),
-    ('pricing', 'Pricing · CSVCOP', 'CSVCOP is licensed per workstation and sold through our authorised distributor, SEK RAW Business Services.'),
-    ('faq', 'FAQ · CSVCOP', 'Short answers about CSVCOP, its two modules, compliance evidence and offline licensing.'),
-    ('contact', 'Contact · CSVCOP', 'Book a demonstration of CSVCOP, send your audit checklist, or ask a technical question.'),
+     'Lock laboratory Windows workstations down, decide what they may talk to, and prove it to your auditor. On each PC with the Standalone edition, or for the whole laboratory from one server with the Network Edition.'),
+    ('products', 'Products · CSVCOP', 'Two modules, 21 CFR Part 11 Controls and Micro-segmentation, in two editions: Standalone on each PC, or the Network Edition, which runs every PC from one server.'),
+    ('overview', 'How it works · CSVCOP', 'The same engine on every PC, told what to do by the CSVCOP application or by a server on your network: the 30-second cycle, making a change, compliance and deployment.'),
+    ('features', 'Features · CSVCOP', 'What each CSVCOP module and each edition does: the 97 controls, self-healing, USB, Micro-segmentation, the application on the PC and the Network Edition server.'),
+    ('pricing', 'Pricing · CSVCOP', 'CSVCOP is licensed per workstation in both editions, the Network Edition server included, and sold through our authorised distributor, SEK RAW Business Services.'),
+    ('faq', 'FAQ · CSVCOP', 'Short answers about CSVCOP: the two modules, the two editions, compliance evidence, licensing and installation.'),
+    ('contact', 'Contact · CSVCOP', 'Book a demonstration of CSVCOP in either edition, send your audit checklist, or ask a technical question.'),
     ('404', 'Page not found · CSVCOP', 'This page does not exist.'),
 ]
 
 SIZES = {'ms-rule-dialog': (574, 719)}
 DEFAULT = (1350, 781)
-TITLE_BAR = ('<div class="screen-bar"><span class="app"><img src="img/favicon.png" alt="" width="14" height="14">CSVCOP</span>'
-             '<span class="win" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></span></div>')
+def title_bar(app=''):
+    """The window's title bar: "CSVCOP" for the standalone application, "CSVCOP Network Edition" for the server's pages."""
+    return ('<div class="screen-bar"><span class="app"><img src="img/favicon.png" alt="" width="14" height="14">CSVCOP%s</span>'
+            '<span class="win" aria-hidden="true"><i>&#8211;</i><i>&#9633;</i><i>&#10005;</i></span></div>' % (' ' + app if app else ''))
 
 
 def read(*parts):
@@ -48,24 +54,30 @@ def picture(f, alt, eager=False):
             '<img src="img/screens/%s.png" alt="%s" width="%d" height="%d" %s decoding="async"></picture>' % (f, f, alt, w, h, load))
 
 
+def app_of(a):
+    """The title bar's product: given, or the Network Edition server for an "ne-" screen, else the application."""
+    return a.get('app') or ('Network Edition' if a['file'].startswith('ne-') else '')
+
+
 def screen(a, extra=''):
     cls = ('screen ' + a.get('class', '')).strip()
     zoom = '' if a.get('zoom') == 'no' else ' data-zoom'
-    return '<figure class="%s"%s%s>%s%s</figure>' % (cls, zoom, extra, TITLE_BAR, picture(a['file'], a.get('alt', ''), a.get('eager') == 'yes'))
+    return '<figure class="%s"%s%s>%s%s</figure>' % (cls, zoom, extra, title_bar(app_of(a)), picture(a['file'], a.get('alt', ''), a.get('eager') == 'yes'))
 
 
 def carousel(a):
     items = [i.split('|') for i in a['items'].split('||')]
+    # a/b: the module a screen belongs to, on the PC or on the server; n: a server page about every PC
     slides = ''.join(
         '<div class="c-item" role="group" aria-roledescription="slide" aria-label="%d of %d" data-mod="%s" data-title="%s" data-text="%s">%s</div>'
         % (k + 1, len(items), mod, title, text, screen({'file': f, 'alt': title + ': ' + text, 'class': a.get('screen', '')}))
         for k, (f, mod, title, text) in enumerate(items))
-    return ('<div class="carousel %s" data-carousel role="region" aria-roledescription="carousel" aria-label="Screens of the CSVCOP application" tabindex="0">'
+    return ('<div class="carousel %s" data-carousel role="region" aria-roledescription="carousel" aria-label="%s" tabindex="0">'
             '<div class="carousel-view"><div class="carousel-track">%s</div></div>'
             '<div class="carousel-ui"><button class="c-btn c-prev" type="button" aria-label="Previous screen"><svg class="i"><use href="#i-arrow-left"/></svg></button>'
             '<div class="c-caption" aria-live="polite"></div>'
             '<button class="c-btn c-next" type="button" aria-label="Next screen"><svg class="i"><use href="#i-arrow"/></svg></button></div>'
-            '<div class="c-dots"></div></div>' % (a.get('class', ''), slides))
+            '<div class="c-dots"></div></div>' % (a.get('class', ''), a.get('label', 'Screens of the CSVCOP application'), slides))
 
 
 def stack(a):

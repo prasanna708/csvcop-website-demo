@@ -184,9 +184,12 @@
           it.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
         });
         dotBtns.forEach(function (b, k) { b.classList.toggle('active', k === active); b.setAttribute('aria-current', k === active ? 'true' : 'false'); });
-        var it = items[active], mod = it.getAttribute('data-mod') === 'b';
-        cap.innerHTML = '<span class="tag' + (mod ? ' b' : '') + '"></span><h3></h3><p></p>';
-        cap.querySelector('.tag').textContent = mod ? 'Micro-segmentation' : '21 CFR Part 11 Controls';
+        // a and b name the module a screen belongs to (on the PC or on the server); n a page of the server about every PC
+        var it = items[active], mod = it.getAttribute('data-mod') || 'a';
+        var names = { a: '21 CFR Part 11 Controls', b: 'Micro-segmentation', n: 'Network Edition' };
+        if (!names[mod]) { mod = 'a'; }
+        cap.innerHTML = '<span class="tag' + (mod === 'a' ? '' : ' ' + mod) + '"></span><h3></h3><p></p>';
+        cap.querySelector('.tag').textContent = names[mod];
         cap.querySelector('h3').textContent = it.getAttribute('data-title');
         cap.querySelector('p').textContent = it.getAttribute('data-text');
       }
@@ -300,6 +303,11 @@
         thumb.style.width = a.offsetWidth + 'px';
         thumb.style.transform = 'translateX(' + a.offsetLeft + 'px)';
         thumb.className = 'thumb ' + (a.getAttribute('data-mod') || '');
+        // On a phone the switch scrolls sideways: bring the active stop into view.
+        if (seg.scrollWidth > seg.clientWidth + 1) {
+          var left = Math.max(0, a.offsetLeft - (seg.clientWidth - a.offsetWidth) / 2);
+          if (seg.scrollTo) { seg.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' }); } else { seg.scrollLeft = left; }
+        }
       }
       mark(0);
       window.addEventListener('resize', function () { var k = links.findIndex(function (a) { return a.classList.contains('active'); }); mark(k < 0 ? 0 : k); });
@@ -309,6 +317,60 @@
       }, { rootMargin: '-35% 0px -60% 0px' });
       targets.forEach(function (t) { if (t) { io.observe(t); } });
     });
+  });
+
+  // ── Tabs: one view at a time (on the PC, or on the server), the pill sliding to the chosen one.
+  //    Tab boxes with the same data-tabs name move together, so one choice holds down the page. ──
+  safe('tabs', function () {
+    var boxes = $$('[data-tabs]');
+    function tabsOf(box) { return $$('[role="tab"]', box.querySelector('[role="tablist"]')); }
+    function mark(box, t) {
+      var thumb = box.querySelector('.tab-list .thumb');
+      if (!thumb || !t) { return; }
+      thumb.style.width = t.offsetWidth + 'px';
+      thumb.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+      thumb.className = 'thumb ' + (t.getAttribute('data-mod') || '');
+    }
+    function current(box) { return tabsOf(box).filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]; }
+    function select(box, t, focus, quiet) {
+      tabsOf(box).forEach(function (o) {
+        var on = o === t, p = document.getElementById(o.getAttribute('aria-controls'));
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        o.tabIndex = on ? 0 : -1;
+        if (p) {
+          if (on && p.hidden) { p.classList.remove('shown'); void p.offsetWidth; p.classList.add('shown'); }
+          p.hidden = !on;
+        }
+      });
+      mark(box, t);
+      if (focus) { t.focus(); }
+      if (quiet) { return; }
+      var name = box.getAttribute('data-tabs'), key = t.getAttribute('data-key');
+      if (!name || !key) { return; }
+      boxes.forEach(function (other) {
+        if (other === box || other.getAttribute('data-tabs') !== name) { return; }
+        var match = tabsOf(other).filter(function (o) { return o.getAttribute('data-key') === key; })[0];
+        if (match && match !== current(other)) { select(other, match, false, true); }
+      });
+    }
+    boxes.forEach(function (box) {
+      var tabs = tabsOf(box);
+      if (!tabs.length) { return; }
+      tabs.forEach(function (t, k) {
+        t.addEventListener('click', function () { select(box, t); });
+        t.addEventListener('keydown', function (e) {
+          var j = null;
+          if (e.key === 'ArrowRight') { j = (k + 1) % tabs.length; } else if (e.key === 'ArrowLeft') { j = (k - 1 + tabs.length) % tabs.length; }
+          else if (e.key === 'Home') { j = 0; } else if (e.key === 'End') { j = tabs.length - 1; }
+          if (j !== null) { e.preventDefault(); select(box, tabs[j], true); }
+        });
+      });
+      select(box, current(box) || tabs[0], false, true);
+    });
+    function remark() { boxes.forEach(function (box) { mark(box, current(box)); }); }
+    window.addEventListener('resize', remark);
+    window.addEventListener('load', remark);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(remark); }
   });
 
   // ── Full-size screens, and the demo's notes, in one overlay ──

@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contact · CSVCOP</title>
-    <meta name="description" content="Book a demonstration of CSVCOP, send your audit checklist, or ask a technical question." />
+    <meta name="description" content="Book a demonstration of CSVCOP in either edition, send your audit checklist, or ask a technical question." />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#08101f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CSVCOP" />
     <meta property="og:title" content="Contact · CSVCOP" />
-    <meta property="og:description" content="Book a demonstration of CSVCOP, send your audit checklist, or ask a technical question." />
+    <meta property="og:description" content="Book a demonstration of CSVCOP in either edition, send your audit checklist, or ask a technical question." />
     <meta property="og:image" content="https://prasanna708.github.io/csvcop-website-demo/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -105,7 +105,7 @@
       <div class="hero-copy">
         <p class="crumbs" data-enter><a href="index.html">Home</a><span>/</span>Contact</p>
         <h1 data-split>Let's talk about <span class="grad-text">your workstations</span></h1>
-        <p class="lead" data-enter style="--d: 0.45s">Book a demonstration of either module or both, send us your audit checklist, or ask a technical question.</p>
+        <p class="lead" data-enter style="--d: 0.45s">Book a demonstration of either module in either edition, on one PC or from the server; send us your audit checklist; or ask a technical question.</p>
       </div>
     </div>
   </section>
@@ -116,7 +116,8 @@
         <div class="info"><span class="ic"><svg class="i i-lg"><use href="#i-mail"/></svg></span><div><h3>Email</h3><p><a href="mailto:sales&#64;databricks.online">sales&#64;databricks.online</a><br>Demonstrations, questions and checklists.</p></div></div>
         <div class="info"><span class="ic"><svg class="i i-lg"><use href="#i-pin"/></svg></span><div><h3>Corporate office</h3><p>DataBricks Technologies, C 206, 2nd Floor, Business Park, PDPU Road, Raysan, Gandhinagar, Gujarat 382421, India</p></div></div>
         <div class="info"><span class="ic"><svg class="i i-lg"><use href="#i-tag"/></svg></span><div><h3>Prices &amp; purchase</h3><p>Through our distributor, <a href="pricing.html">SEK RAW Business Services</a>.</p></div></div>
-        <div class="info"><span class="ic"><svg class="i i-lg"><use href="#i-clipboard"/></svg></span><div><h3>Helpful to send</h3><p>Your audit checklist, the number of PCs and their Windows versions, and the machines each PC must reach.</p></div></div>
+        <div class="info"><span class="ic"><svg class="i i-lg"><use href="#i-clipboard"/></svg></span><div><h3>Helpful to send</h3><p>Your audit checklist, the number of PCs and their Windows versions, whether they share a network or stand apart, and the machines each PC must reach.</p></div></div>
+        <div class="info"><span class="ic"><svg class="i i-lg"><use href="#i-layers"/></svg></span><div><h3>Not sure which edition?</h3><p>Tell us how many PCs and where they are; we will suggest one. <a href="products.html#compare">The two compared</a>.</p></div></div>
       </div>
 
       <div class="panel" data-reveal="right">
@@ -129,7 +130,9 @@
           <div><label for="Email">Work email</label><input id="Email" name="Email" type="email" autocomplete="email" required><span class="err">Please enter a valid email address.</span></div>
           <div><label for="Workstations">Workstations</label>
             <select id="Workstations" name="Workstations"><option value="">Choose&hellip;</option><option>0 &ndash; 100</option><option>100 &ndash; 300</option><option>300 &ndash; 500</option><option>500 &ndash; 1,000</option><option>1,000 &ndash; 3,000</option><option>3,000+</option></select></div>
-          <div><label for="Interest">Interested in</label>
+          <div><label for="Edition">Edition</label>
+            <select id="Edition" name="Edition"><option>Not sure yet</option><option>Standalone edition</option><option>Network Edition</option><option>Both editions</option></select></div>
+          <div class="full"><label for="Interest">Interested in</label>
             <select id="Interest" name="Interest"><option>Both modules</option><option>21 CFR Part 11 Controls</option><option>Micro-segmentation</option></select></div>
           <div class="full"><label for="Message">How can we help?</label><textarea id="Message" name="Message" required placeholder="A demonstration, a checklist to map, the Windows versions you run&hellip;"></textarea><span class="err">Please tell us what you need, in a sentence or two.</span></div>
           <div class="full"><button class="btn btn-primary btn-lg" type="submit">Send message <svg class="i arrow"><use href="#i-arrow"/></svg></button></div>
@@ -150,14 +153,15 @@
                     <img class="logo-mark" src="img/csvcop-mark.png" alt="" width="40" height="40" />
                     <span>CSVCOP<small>COMPLIANCE CHECKLIST</small></span>
                 </a>
-                <p>Lockdown and micro-segmentation for regulated laboratory workstations, by DataBricks Technologies.</p>
+                <p>Lockdown and micro-segmentation for regulated laboratory workstations, on one PC or from one server, by DataBricks Technologies.</p>
             </div>
             <div>
                 <h4>Products</h4>
                 <ul>
                     <li><a href="products.html#part11"><span class="nb">21 CFR Part 11</span> Controls</a></li>
                     <li><a href="products.html#micro-segmentation">Micro-segmentation</a></li>
-                    <li><a href="features.html">Features</a></li>
+                    <li><a href="products.html#standalone">Standalone edition</a></li>
+                    <li><a href="products.html#network-edition">Network Edition</a></li>
                     <li><a href="pricing.html">Pricing</a></li>
                 </ul>
             </div>
@@ -165,6 +169,7 @@
                 <h4>Learn</h4>
                 <ul>
                     <li><a href="overview.html">How it works</a></li>
+                    <li><a href="features.html">Features</a></li>
                     <li><a href="features.html#controls">All 97 controls</a></li>
                     <li><a href="faq.html">FAQ</a></li>
                     <li><a href="contact.html">Contact</a></li>

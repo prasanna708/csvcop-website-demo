@@ -4,17 +4,33 @@
     <div class="container">
       <div class="hero-copy">
         <p class="crumbs" data-enter><a href="index.html">Home</a><span>/</span>Products</p>
-        <h1 data-split>Two modules. <span class="grad-text">One protected workstation.</span></h1>
-        <p class="lead" data-enter style="--d: 0.45s">Lock the workstation down with <span class="m-a"><span class="nb">21 CFR Part 11</span> Controls</span>. Decide what it may talk to with <span class="m-b">Micro-segmentation</span>. One installer, one licence key.</p>
+        <h1 data-split>Two modules. <span class="grad-text">Two ways to run them.</span></h1>
+        <p class="lead" data-enter style="--d: 0.45s">Lock the workstation down with <span class="m-a"><span class="nb">21 CFR Part 11</span> Controls</span> and decide what it may talk to with <span class="m-b">Micro-segmentation</span>. Run both on each PC with the <span class="m-s">Standalone edition</span>, or for the whole laboratory from one server with the <span class="m-n">Network Edition</span>.</p>
         <div class="chips" data-enter style="--d: 0.6s; justify-content: center;">
           <a href="#part11"><svg class="i i-sm"><use href="#i-shield"/></svg><span class="nb">21 CFR Part 11</span> Controls</a>
           <a href="#micro-segmentation"><svg class="i i-sm"><use href="#i-share"/></svg>Micro-segmentation</a>
+          <a href="#standalone"><svg class="i i-sm"><use href="#i-monitor"/></svg>Standalone edition</a>
+          <a href="#network-edition"><svg class="i i-sm"><use href="#i-server"/></svg>Network Edition</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Module 1 -->
+  <nav class="segnav" aria-label="On this page">
+    <div class="container seg">
+      <div class="seg-inner" data-seg>
+        <span class="thumb" aria-hidden="true"></span>
+        <a href="#modules">The modules</a>
+        <a href="#standalone" data-mod="s">Standalone edition</a>
+        <a href="#network-edition" data-mod="n">Network Edition</a>
+        <a href="#compare" data-mod="c">Compare</a>
+        <a href="#licensing" data-mod="c">Licensing</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- The two modules, each shown on the PC and on the server (one stop of the switch above) -->
+  <div id="modules">
   <section class="section" id="part11">
     <div class="container module">
       <div class="m-copy" data-reveal="left">
@@ -27,10 +43,11 @@
           <li><svg class="i"><use href="#i-check"/></svg>Copy, paste, delete, rename and drag refused</li>
           <li><svg class="i"><use href="#i-check"/></svg>USB storage by device, or not at all</li>
         </ul>
+        <p class="avail">In both editions <span class="tag-s">On the PC</span><span class="tag-n">Per group, from the server</span></p>
         <a class="btn btn-primary" href="features.html#part11">Every feature <svg class="i arrow"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="m-visual" data-reveal="right">
-        [[stack items="configure-controls|Configure Controls||dashboard|Dashboard||usb-control|USB Control||report-control-changes|Control Change History"]]
+        [[stack items="configure-controls|Configure Controls &middot; on the PC||ne-policies|Control policies &middot; on the server||usb-control|USB Control &middot; on the PC||ne-machine|A PC and its exceptions &middot; on the server"]]
       </div>
     </div>
   </section>
@@ -48,10 +65,11 @@
           <li><svg class="i"><use href="#i-check"/></svg>A tightening change undoes itself unless committed</li>
           <li><svg class="i"><use href="#i-check"/></svg>The firewall built into Windows: no driver, no appliance</li>
         </ul>
+        <p class="avail">In both editions <span class="tag-s">On the PC</span><span class="tag-n">Per group, from the server</span></p>
         <a class="btn btn-teal" href="features.html#micro-segmentation">Every feature <svg class="i arrow"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="m-visual" data-reveal="left">
-        [[stack items="ms-rules|Rules||ms-observed-traffic|Observed traffic||ms-restrictions|Restrictions||report-network-activity|Micro-segmentation Activity"]]
+        [[stack items="ms-rules|Rules &middot; on the PC||ne-network-rules|Network rules &middot; on the server||ms-observed-traffic|Observed traffic &middot; on the PC||ne-observed|Observed traffic &middot; across a group"]]
       </div>
     </div>
   </section>
@@ -78,15 +96,88 @@
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- Licensing -->
-  <section class="section soft" id="licensing">
+  <!-- Edition 1: everything on the PC -->
+  <section class="section tint s" id="standalone">
+    <div class="container module">
+      <div class="m-copy" data-reveal="left">
+        <span class="pill s"><span class="dot"></span>Edition &middot; everything on the PC</span>
+        <h2>Standalone edition</h2>
+        <p class="lead">Install, activate and run CSVCOP on the workstation itself. No server, no domain, no internet.</p>
+        <ul class="ticks s">
+          <li><svg class="i"><use href="#i-check"/></svg>The CSVCOP application: controls, USB, network rules and accounts, on the PC</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Every change by a CSVCOP administrator, with the password re-entered and a reason</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Up to nine reports to PDF, with your logo and the Equipment ID</li>
+          <li><svg class="i"><use href="#i-check"/></svg>A licence key bound to the PC&rsquo;s hardware, pasted in; renewals the same way</li>
+        </ul>
+        <a class="btn btn-ink" href="overview.html#on-the-pc">How it runs on the PC <svg class="i arrow"><use href="#i-arrow"/></svg></a>
+        <p class="best"><b>Best for</b> one to a few PCs, and rooms that are never connected.</p>
+      </div>
+      <div class="m-visual" data-reveal="right">
+        [[stack items="dashboard|Dashboard||ms-restrictions|Restrictions||report-control-changes|Control Change History||report-network-activity|Micro-segmentation Activity"]]
+      </div>
+    </div>
+  </section>
+
+  <!-- Edition 2: the laboratory from one server, mirrored -->
+  <section class="section tint n" id="network-edition">
+    <div class="container module flip">
+      <div class="m-copy" data-reveal="right">
+        <span class="pill n"><span class="dot"></span>Edition &middot; the laboratory from one server</span>
+        <h2>Network Edition</h2>
+        <p class="lead">An agent on every PC and a server on your network. Set the controls and the rules once per group, sign them, and watch every PC hold them.</p>
+        <ul class="ticks n">
+          <li><svg class="i"><use href="#i-check"/></svg>Sites and groups, each with a control policy and a network policy</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Every publication signed with a password, an authenticator code and a reason</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Every PC&rsquo;s state on one page, exceptions per PC, one chained history</li>
+          <li><svg class="i"><use href="#i-check"/></svg>The agent installs silently on hundreds of PCs and is activated from the server</li>
+        </ul>
+        <a class="btn btn-vio" href="overview.html#network-edition">How the server runs the PCs <svg class="i arrow"><use href="#i-arrow"/></svg></a>
+        <p class="best"><b>Best for</b> many PCs, several laboratories, and one place to look.</p>
+      </div>
+      <div class="m-visual" data-reveal="left">
+        [[stack items="ne-dashboard|Dashboard||ne-machines|Machines||ne-policy-publish|Publish, signed||ne-history|History"]]
+      </div>
+    </div>
+  </section>
+
+  <!-- The two editions compared -->
+  <section class="section soft" id="compare">
+    <div class="container narrow">
+      <div class="head">
+        <span class="pill" data-reveal="up"><span class="dot"></span>Which edition?</span>
+        <h2 data-split>Same modules. Different place to run them.</h2>
+        <p data-reveal="up">A PC runs one edition at a time; a company may use both. The licences come from the same seats.</p>
+      </div>
+      <div class="table-card compare" data-reveal="zoom">
+        <table>
+          <thead><tr><th>&nbsp;</th><th class="ms">Standalone edition</th><th class="mn">Network Edition</th></tr></thead>
+          <tbody>
+            <tr><td>Where it is set up</td><td class="ms" data-label="Standalone">On each PC, in the CSVCOP application</td><td class="mn" data-label="Network Edition">On the server, once per group, in a browser</td></tr>
+            <tr><td>Who signs in</td><td class="ms" data-label="Standalone">CSVCOP accounts on the PC</td><td class="mn" data-label="Network Edition">Staff accounts on the server, with an authenticator app</td></tr>
+            <tr><td>What enforces it</td><td class="ms" data-label="Standalone">The CSVCOP service on the PC</td><td class="mn" data-label="Network Edition">The same engine, as the agent on the PC</td></tr>
+            <tr><td>A change reaches the PC</td><td class="ms" data-label="Standalone">When it is saved on the PC</td><td class="mn" data-label="Network Edition">When it is published, signed; within seconds</td></tr>
+            <tr><td>A tightening network change</td><td class="ms" data-label="Standalone">Provisional on the PC; five minutes to commit</td><td class="mn" data-label="Network Edition">Provisional on every PC of the group; committed from the server</td></tr>
+            <tr><td>The evidence</td><td class="ms" data-label="Standalone">Reports to PDF from the PC</td><td class="mn" data-label="Network Edition">One chained history of every PC, and each PC&rsquo;s own log</td></tr>
+            <tr><td>Activation</td><td class="ms" data-label="Standalone">A licence key pasted on the PC</td><td class="mn" data-label="Network Edition">From the server: online through the licensing portal, or offline</td></tr>
+            <tr><td>What you run</td><td class="ms" data-label="Standalone">The PC, nothing else</td><td class="mn" data-label="Network Edition">The PCs, and a server on your network</td></tr>
+            <tr><td>Internet</td><td class="ms" data-label="Standalone">Never needed</td><td class="mn" data-label="Network Edition">Never needed; the portal only for online activation</td></tr>
+            <tr><td>Best for</td><td class="ms" data-label="Standalone">One to a few PCs; air-gapped rooms</td><td class="mn" data-label="Network Edition">Many PCs, several labs, one place to look</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Licensing: both editions -->
+  <section class="section" id="licensing">
     <div class="container">
       <div class="lic" data-reveal="tilt">
         <div>
           <span class="pill"><span class="dot"></span>Licensing</span>
           <h2>One key per workstation, naming its modules</h2>
-          <p>Licensed per workstation for the period you choose, and activated without the internet.</p>
+          <p>Licensed per workstation for the period you choose, in either edition, and activated without the internet. The Network Edition&rsquo;s server needs no licence of its own.</p>
           <div class="hero-actions" style="justify-content: flex-start;">
             <a class="btn btn-primary" href="pricing.html">Pricing <svg class="i arrow"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-outline" href="contact.html">Ask for a trial</a>
@@ -95,7 +186,8 @@
         <ul class="lic-list">
           <li><span class="ok a"><svg class="i"><use href="#i-check"/></svg></span><span><b class="m-a"><span class="nb">21 CFR Part 11</span> Controls</b> in every licence</span></li>
           <li><span class="ok b"><svg class="i"><use href="#i-check"/></svg></span><span><b class="m-b">Micro-segmentation</b> for every workstation, or a set number</span></li>
-          <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span><span>Customers add the module to more PCs themselves, within their seats</span></li>
+          <li><span class="ok s"><svg class="i"><use href="#i-check"/></svg></span><span><b class="m-s">Standalone edition</b>: the key pasted on the PC, renewed the same way</span></li>
+          <li><span class="ok n"><svg class="i"><use href="#i-check"/></svg></span><span><b class="m-n">Network Edition</b>: the same seats, activated and renewed from the server</span></li>
           <li><span class="ok"><svg class="i"><use href="#i-check"/></svg></span><span>The 15-day trial can include Micro-segmentation</span></li>
         </ul>
       </div>

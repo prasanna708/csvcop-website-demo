@@ -4,18 +4,20 @@
     <div class="container">
       <div class="hero-copy">
         <p class="crumbs" data-enter><a href="index.html">Home</a><span>/</span>Features</p>
-        <h1 data-split>Everything it does. <span class="grad-text">Module by module.</span></h1>
-        <p class="lead" data-enter style="--d: 0.45s">The essentials of each module, the real screens, and the full list of controls.</p>
+        <h1 data-split>Everything it does. <span class="grad-text">On the PC and from the server.</span></h1>
+        <p class="lead" data-enter style="--d: 0.45s">The essentials of each module and each edition, the real screens, and the full list of controls.</p>
       </div>
     </div>
   </section>
 
-  <nav class="segnav" aria-label="Modules">
+  <nav class="segnav" aria-label="On this page">
     <div class="container seg">
       <div class="seg-inner" data-seg>
         <span class="thumb" aria-hidden="true"></span>
         <a href="#part11"><span class="nb">21 CFR Part 11</span> Controls</a>
         <a href="#micro-segmentation" data-mod="b">Micro-segmentation</a>
+        <a href="#standalone" data-mod="s">Standalone edition</a>
+        <a href="#network-edition" data-mod="n">Network Edition</a>
         <a href="#licensing" data-mod="c">Licensing</a>
       </div>
     </div>
@@ -25,7 +27,7 @@
   <section class="section" id="part11">
     <div class="container">
       <div class="head">
-        <span class="pill" data-reveal="up"><span class="dot"></span>Module 1 &middot; in every licence</span>
+        <span class="pill" data-reveal="up"><span class="dot"></span>Module 1 &middot; in every licence &middot; both editions</span>
         <h2 data-split><span class="nb">21 CFR Part 11</span> Controls</h2>
         <p data-reveal="up">Lock the workstation down, and keep it that way.</p>
       </div>
@@ -35,16 +37,30 @@
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>Runs as SYSTEM</h3><p>Starts before sign-in. Windows restarts it if stopped.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-keyboard"/></svg></span><h3>Session guard</h3><p>Copy, paste, delete, rename and drag refused; deletions undone.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-drive"/></svg></span><h3>USB by device</h3><p>Deny all, deny writing, or allow the exact devices.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-user-check"/></svg></span><h3>Accountable admins</h3><p>Password policy, rate-limited sign-in, 20-minute idle sign-out.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>Seven reports</h3><p>A click from PDF, with your logo and the Equipment ID.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-users"/></svg></span><h3>Every account</h3><p>Machine-wide and per-user controls, for every profile on the PC, administrators included.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>The evidence</h3><p>Seven reports to PDF on the PC; on the server, one chained history.</p></div>
       </div>
-      <div style="margin-top: clamp(64px, 8vw, 96px);" data-reveal="tilt">
-        [[carousel class="light" screen="light" items="configure-controls|a|Configure Controls|72 of the 76 controls that apply, switched on.||dashboard|a|Dashboard|Compliance, tamper alerts and blocked attempts.||usb-control|a|USB Control|Two devices let in; every other stick refused.||report-control-changes|a|Control Change History|Who switched what, when and why."]]
+      <div class="tabs" data-tabs="edition" style="margin-top: clamp(64px, 8vw, 96px);">
+        <div class="tabs-bar" data-reveal="up">
+          <div class="tab-list" role="tablist" aria-label="21 CFR Part 11 Controls, in each edition">
+            <span class="thumb" aria-hidden="true"></span>
+            <button class="tab" type="button" role="tab" id="p11-tab-pc" aria-controls="p11-pc" aria-selected="true" data-key="pc" data-mod="s"><svg class="i i-sm"><use href="#i-monitor"/></svg>On the PC <small>Standalone</small></button>
+            <button class="tab" type="button" role="tab" id="p11-tab-server" aria-controls="p11-server" aria-selected="false" data-key="server" data-mod="n"><svg class="i i-sm"><use href="#i-server"/></svg>On the server <small>Network Edition</small></button>
+          </div>
+        </div>
+        <div data-reveal="tilt">
+          <div class="tab-panel" role="tabpanel" id="p11-pc" aria-labelledby="p11-tab-pc">
+            [[carousel class="light" screen="light" items="configure-controls|a|Configure Controls|72 of the 76 controls that apply, switched on.||dashboard|a|Dashboard|Compliance, tamper alerts and blocked attempts.||usb-control|a|USB Control|Two devices let in; every other stick refused.||report-control-changes|a|Control Change History|Who switched what, when and why."]]
+          </div>
+          <div class="tab-panel" role="tabpanel" id="p11-server" aria-labelledby="p11-tab-server" hidden>
+            [[carousel class="light" screen="light" label="21 CFR Part 11 Controls on the Network Edition server" items="ne-policies|a|Control policies|One per group: which controls, which USB devices.||ne-machine|a|A PC|Its policy, licence and latest report; an exception per control where needed.||ne-policy-publish|a|Publish|What changes, who gets it, and your signature.||ne-machines|n|Machines|Every PC&rsquo;s protection at a glance."]]
+          </div>
+        </div>
       </div>
       <div class="narrow" id="controls" style="margin: clamp(64px, 8vw, 96px) auto 0;">
         <div class="head" style="margin-bottom: 28px;">
           <h2 data-split style="font-size: clamp(1.7rem, 3vw, 2.2rem);">All 97 controls</h2>
-          <p data-reveal="up">Numbered as in the application, so an auditor&rsquo;s checklist can cite them.</p>
+          <p data-reveal="up">Numbered as in the application and on the server, so an auditor&rsquo;s checklist can cite them.</p>
         </div>
         <div data-reveal="up">
 [[catalogue]]
@@ -57,21 +73,78 @@
   <section class="section tint b" id="micro-segmentation">
     <div class="container">
       <div class="head">
-        <span class="pill b" data-reveal="up"><span class="dot"></span>Module 2 &middot; every PC, or the ones you choose</span>
+        <span class="pill b" data-reveal="up"><span class="dot"></span>Module 2 &middot; every PC, or the ones you choose &middot; both editions</span>
         <h2 data-split>Micro-segmentation</h2>
         <p data-reveal="up">Decide which programs may talk to which machines, and record every refusal.</p>
       </div>
       <div class="bento" data-stagger>
-        <div class="tile feature wide"><span class="ic"><svg class="i i-lg"><use href="#i-clock"/></svg></span><span class="big">5 min</span><h3>To commit a change</h3><p>A tightening change is in force at once, and undoes itself unless committed. What will stop working is listed first.</p></div>
+        <div class="tile feature wide"><span class="ic"><svg class="i i-lg"><use href="#i-clock"/></svg></span><span class="big">5 min</span><h3>To commit a change</h3><p>A tightening change is in force at once, and undoes itself unless committed: on the PC, or for every PC of a group from the server.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-slash"/></svg></span><h3>Isolate the PC</h3><p>From other PCs, shares and servers, except by rule.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-globe"/></svg></span><h3>Internet, by program</h3><p>Only named programs reach the internet.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Learning mode</h3><p>Every connection recorded first; one click makes a rule.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Learning mode</h3><p>Every connection recorded first; one click makes a rule. On the server, summed across a group.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-edit"/></svg></span><h3>Rules and presets</h3><p>Program, address, port, protocol; nine presets; schedules.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-check"/></svg></span><h3>Windows keeps working</h3><p>DHCP, DNS, time and Windows Update stay open.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Held, on record</h3><p>Changes put back in 30 s; every refusal in two reports.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Held, on record</h3><p>Changes put back in 30 s; every refusal recorded, in two reports and on the server.</p></div>
+      </div>
+      <div class="tabs" data-tabs="edition" style="margin-top: clamp(64px, 8vw, 96px);">
+        <div class="tabs-bar" data-reveal="up">
+          <div class="tab-list" role="tablist" aria-label="Micro-segmentation, in each edition">
+            <span class="thumb" aria-hidden="true"></span>
+            <button class="tab" type="button" role="tab" id="ms-tab-pc" aria-controls="ms-pc" aria-selected="true" data-key="pc" data-mod="s"><svg class="i i-sm"><use href="#i-monitor"/></svg>On the PC <small>Standalone</small></button>
+            <button class="tab" type="button" role="tab" id="ms-tab-server" aria-controls="ms-server" aria-selected="false" data-key="server" data-mod="n"><svg class="i i-sm"><use href="#i-server"/></svg>On the server <small>Network Edition</small></button>
+          </div>
+        </div>
+        <div data-reveal="tilt">
+          <div class="tab-panel" role="tabpanel" id="ms-pc" aria-labelledby="ms-tab-pc">
+            [[carousel class="light" screen="light" items="ms-restrictions|b|Restrictions|Just after Save &amp; Apply: in force, counting down to Commit.||ms-rules|b|Rules|Seven rules for an HPLC workstation.||ms-observed-traffic|b|Observed traffic|What the PC talked to, allowed and blocked.||ms-allowances|b|Allowances|What Windows needs stays open.||report-network-activity|b|Micro-segmentation Activity|Policy changes, commits and refusals."]]
+          </div>
+          <div class="tab-panel" role="tabpanel" id="ms-server" aria-labelledby="ms-tab-server" hidden>
+            [[carousel class="light" screen="light" label="Micro-segmentation on the Network Edition server" items="ne-network-rules|b|Network rules|A network policy per group: rules by program, address, port and protocol.||ne-publication|b|A provisional change|In force on every PC on trial: commit it, or they all go back.||ne-observed|b|Observed traffic|Summed across the group; a rule from any line.||ne-machine-events|b|A PC&rsquo;s events|What it reported: applied, refused, put back."]]
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edition: everything on the PC -->
+  <section class="section tint s" id="standalone">
+    <div class="container">
+      <div class="head">
+        <span class="pill s" data-reveal="up"><span class="dot"></span>Standalone edition &middot; everything on the PC</span>
+        <h2 data-split>The application on the workstation</h2>
+        <p data-reveal="up">Both modules, run by the PC&rsquo;s own administrator, with nothing else to install or keep running.</p>
+      </div>
+      <div class="bento s" data-stagger>
+        <div class="tile feature wide"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><span class="big">0</span><h3>Servers to run</h3><p>The application, the watchdog and the session agent do everything on the PC. No server, no domain, no internet.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-grid"/></svg></span><h3>One application</h3><p>Dashboard, Configure Controls, USB Control, Micro-segmentation, Reports and Settings.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-user-check"/></svg></span><h3>Accounts on the PC</h3><p>CSVCOP accounts with a password policy, rate-limited sign-in and a 20-minute idle sign-out.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-edit"/></svg></span><h3>Signed off on the PC</h3><p>Every change re-enters the password and records a reason.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-printer"/></svg></span><h3>Nine reports</h3><p>A click from PDF, with your logo and the Equipment ID.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-key"/></svg></span><h3>Licence on the PC</h3><p>A key bound to the PC&rsquo;s hardware, pasted in; renewals the same way.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-package"/></svg></span><h3>Collect logs</h3><p>Every log in one zip, from Settings, for support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edition: the laboratory from one server -->
+  <section class="section tint n" id="network-edition">
+    <div class="container">
+      <div class="head">
+        <span class="pill n" data-reveal="up"><span class="dot"></span>Network Edition &middot; the laboratory from one server</span>
+        <h2 data-split>The server on your network</h2>
+        <p data-reveal="up">Both modules for every PC, run from one place in any browser. On each PC, the agent is the standalone&rsquo;s engine.</p>
+      </div>
+      <div class="bento n" data-stagger>
+        <div class="tile feature wide"><span class="ic"><svg class="i i-lg"><use href="#i-layers"/></svg></span><span class="big">Groups</span><h3>A policy per group, published signed</h3><p>Sites and groups; one control policy and one network policy each. A PC moved into a group gets them at once.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-edit"/></svg></span><h3>Signed publications</h3><p>Password, authenticator code and a reason on every change that reaches a PC.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-activity"/></svg></span><h3>Protection, live</h3><p>Every PC&rsquo;s state, exactly what differs, and exceptions per PC.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>One chained history</h3><p>Every publication, exception, activation and refusal, hash-chained; verify the chain.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-user-check"/></svg></span><h3>Staff accounts</h3><p>Password and authenticator app; five wrong attempts lock the account.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-package"/></svg></span><h3>Install in bulk</h3><p>One silent command for SCCM, Intune or a GPO script; updates keep every setting.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-key"/></svg></span><h3>Activation from the server</h3><p>Online through the licensing portal, or offline; renewals too.</p></div>
       </div>
       <div style="margin-top: clamp(64px, 8vw, 96px);" data-reveal="tilt">
-        [[carousel class="light" screen="light" items="ms-restrictions|b|Restrictions|Just after Save &amp; Apply: in force, counting down to Commit.||ms-rules|b|Rules|Seven rules for an HPLC workstation.||ms-observed-traffic|b|Observed traffic|What the PC talked to, allowed and blocked.||ms-allowances|b|Allowances|What Windows needs stays open.||report-network-activity|b|Micro-segmentation Activity|Policy changes, commits and refusals."]]
+        [[carousel class="light" screen="light" label="Pages of the CSVCOP Network Edition server" items="ne-dashboard|n|Dashboard|Ten PCs: protected, online, needing attention.||ne-machines|n|Machines|Every PC, its group, its protection and its agent.||ne-groups|n|Groups|Sites and groups, each with its policies.||ne-history|n|History|Everything that happened, chained; verify the chain.||ne-install|n|Install the agent|The exact commands, for one PC or many."]]
       </div>
     </div>
   </section>
@@ -80,15 +153,15 @@
   <section class="section" id="licensing">
     <div class="container">
       <div class="head">
-        <span class="pill" data-reveal="up"><span class="dot"></span>Offline licensing</span>
+        <span class="pill" data-reveal="up"><span class="dot"></span>Offline licensing &middot; both editions</span>
         <h2 data-split>Licences for PCs that never go online</h2>
       </div>
       <div class="cards three" data-stagger>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-cpu"/></svg></span><h3>Machine key</h3><p>A one-way hash of the hardware. It survives a Windows re-install.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-key"/></svg></span><h3>Signed, machine-bound</h3><p>RSA-2048. A key for another PC is refused.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-layers"/></svg></span><h3>Modules in the key</h3><p>Each key names the modules its PC has.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-calendar"/></svg></span><h3>30-day warning</h3><p>Renew by pasting the new key over the old.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-shield"/></svg></span><h3>14 days of grace</h3><p>Then the controls switch off; the settings are kept.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>Activated either way</h3><p>Pasted on the PC, or from the Network Edition server: online through the portal, or offline.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-calendar"/></svg></span><h3>Warned, then grace</h3><p>Warnings 30 days ahead; 14 days of grace after the end; then the controls pause, the settings kept.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-clock"/></svg></span><h3>Clock-aware</h3><p>A clock set back is reported and locks changes.</p></div>
       </div>
     </div>
