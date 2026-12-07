@@ -32,10 +32,10 @@
         <p data-reveal="up">Lock the workstation down, and keep it that way.</p>
       </div>
       <div class="bento" data-stagger>
-        <div class="tile feature wide"><span class="ic"><svg class="i i-lg"><use href="#i-grid"/></svg></span><span class="big">97</span><h3>Numbered Windows controls</h3><p>Passwords, Start menu, Run, command prompt, drives, network settings, time and shutdown &mdash; each in plain words, side effects included.</p></div>
+        <div class="tile feature wide"><span class="ic"><svg class="i i-lg"><use href="#i-grid"/></svg></span><span class="big">96</span><h3>Numbered Windows controls</h3><p>Passwords, Start menu, Run, command prompt, drives, network settings, time and shutdown &mdash; each in plain words, side effects included.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Self-healing</h3><p>Any change put back within 30 seconds, as a logged tamper event.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>Runs as SYSTEM</h3><p>Starts before sign-in. Windows restarts it if stopped.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-keyboard"/></svg></span><h3>Session guard</h3><p>Copy, paste, delete, rename and drag refused; deletions undone.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-keyboard"/></svg></span><h3>Session guard</h3><p>Copy, paste, delete, rename, drag and right-click refused; the Snipping Tool closed; deletions undone.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-drive"/></svg></span><h3>USB by device</h3><p>Deny all, deny writing, or allow the exact devices.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-users"/></svg></span><h3>Every account</h3><p>Machine-wide and per-user controls, for every profile on the PC, administrators included.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>The evidence</h3><p>Seven reports to PDF on the PC; on the server, one chained history.</p></div>
@@ -50,7 +50,7 @@
         </div>
         <div data-reveal="tilt">
           <div class="tab-panel" role="tabpanel" id="p11-pc" aria-labelledby="p11-tab-pc">
-            [[carousel class="light" screen="light" items="configure-controls|a|Configure Controls|72 of the 76 controls that apply, switched on.||dashboard|a|Dashboard|Compliance, tamper alerts and blocked attempts.||usb-control|a|USB Control|Two devices let in; every other stick refused.||report-control-changes|a|Control Change History|Who switched what, when and why."]]
+            [[carousel class="light" screen="light" items="configure-controls|a|Configure Controls|72 of the 76 controls that apply, switched on.||dashboard|a|Dashboard|Compliance, tamper alerts and blocked attempts.||usb-control|a|USB Control|Two devices let in, one only in working hours; every other stick refused.||report-control-changes|a|Control Change History|Who switched what, when and why."]]
           </div>
           <div class="tab-panel" role="tabpanel" id="p11-server" aria-labelledby="p11-tab-server" hidden>
             [[carousel class="light" screen="light" label="21 CFR Part 11 Controls on the Network Edition server" items="ne-policies|a|Control policies|One per group: which controls, which USB devices.||ne-machine|a|A PC|Its policy, licence and latest report; an exception per control where needed.||ne-policy-publish|a|Publish|What changes, who gets it, and your signature.||ne-machines|n|Machines|Every PC&rsquo;s protection at a glance."]]
@@ -59,8 +59,8 @@
       </div>
       <div class="narrow" id="controls" style="margin: clamp(64px, 8vw, 96px) auto 0;">
         <div class="head" style="margin-bottom: 28px;">
-          <h2 data-split style="font-size: clamp(1.7rem, 3vw, 2.2rem);">All 97 controls</h2>
-          <p data-reveal="up">Numbered as in the application and on the server, so an auditor&rsquo;s checklist can cite them.</p>
+          <h2 data-split style="font-size: clamp(1.7rem, 3vw, 2.2rem);">All 96 controls</h2>
+          <p data-reveal="up">Grouped and numbered as in the application and on the server, so an auditor&rsquo;s checklist can cite them.</p>
         </div>
         <div data-reveal="up">
 [[catalogue]]
@@ -83,7 +83,7 @@
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-globe"/></svg></span><h3>Internet, by program</h3><p>Only named programs reach the internet.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Learning mode</h3><p>Every connection recorded first; one click makes a rule. On the server, summed across a group.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-edit"/></svg></span><h3>Rules and presets</h3><p>Program, address, port, protocol; nine presets; schedules.</p></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-check"/></svg></span><h3>Windows keeps working</h3><p>DHCP, DNS, time and Windows Update stay open.</p></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-check"/></svg></span><h3>Windows keeps working</h3><p>The PC keeps its network address, name lookup and time synchronisation.</p></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Held, on record</h3><p>Changes put back in 30 s; every refusal recorded, in two reports and on the server.</p></div>
       </div>
       <div class="tabs" data-tabs="edition" style="margin-top: clamp(64px, 8vw, 96px);">
@@ -96,7 +96,7 @@
         </div>
         <div data-reveal="tilt">
           <div class="tab-panel" role="tabpanel" id="ms-pc" aria-labelledby="ms-tab-pc">
-            [[carousel class="light" screen="light" items="ms-restrictions|b|Restrictions|Just after Save &amp; Apply: in force, counting down to Commit.||ms-rules|b|Rules|Seven rules for an HPLC workstation.||ms-observed-traffic|b|Observed traffic|What the PC talked to, allowed and blocked.||ms-allowances|b|Allowances|What Windows needs stays open.||report-network-activity|b|Micro-segmentation Activity|Policy changes, commits and refusals."]]
+            [[carousel class="light" screen="light" items="ms-restrictions|b|Restrictions|Just after Save &amp; Apply: in force, counting down to Commit.||ms-rules|b|Rules|Seven rules for an HPLC workstation.||ms-observed-traffic|b|Observed traffic|What the PC talked to, allowed and blocked.||ms-allowances|b|Allowances|The basics stay open: an address, name lookup, the clock.||report-network-activity|b|Micro-segmentation Activity|Policy changes, commits and refusals."]]
           </div>
           <div class="tab-panel" role="tabpanel" id="ms-server" aria-labelledby="ms-tab-server" hidden>
             [[carousel class="light" screen="light" label="Micro-segmentation on the Network Edition server" items="ne-network-rules|b|Network rules|A network policy per group: rules by program, address, port and protocol.||ne-publication|b|A provisional change|In force on every PC on trial: commit it, or they all go back.||ne-observed|b|Observed traffic|Summed across the group; a rule from any line.||ne-machine-events|b|A PC&rsquo;s events|What it reported: applied, refused, put back."]]

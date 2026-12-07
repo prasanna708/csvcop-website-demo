@@ -5,7 +5,7 @@
       <div class="hero-copy">
         <p class="crumbs" data-enter><a href="index.html">Home</a><span>/</span>How it works</p>
         <h1 data-split>Simple to reason about. <span class="grad-text">Hard to get round.</span></h1>
-        <p class="lead" data-enter style="--d: 0.45s">On every PC, a service enforces, an agent guards the session, and the firewall built into Windows carries the network policy. What tells them what to do is the edition: the CSVCOP application on the PC, or a server on your network.</p>
+        <p class="lead" data-enter style="--d: 0.45s">On every PC, a service enforces, an agent guards the session, and CSVCOP&rsquo;s own filters inside Windows carry the network policy. What tells them what to do is the edition: the CSVCOP application on the PC, or a server on your network.</p>
       </div>
     </div>
   </section>
@@ -54,8 +54,8 @@
                 <div class="node c" style="grid-column: 1; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-monitor"/></svg></span><h3>CSVCOP application</h3><p>The PC&rsquo;s administrators choose the controls and the rules, and sign each change.</p><small>21Part11.exe</small></div>
                 <div class="node hub"><span class="ic"><svg class="i i-lg"><use href="#i-database"/></svg></span><h3>Settings &amp; logs</h3><p>Controls, users, USB list, network policy and licence: encrypted, machine-bound, writable only by SYSTEM and administrators. Logs in plain text; key events also in the Windows Event Log.</p><small>C:\ProgramData\CsvCop</small></div>
                 <div class="node" style="grid-column: 3; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-shield"/></svg></span><h3>Watchdog service</h3><p>Runs as SYSTEM before sign-in; holds everything in place.</p><small>CsvCopWatchdog.exe</small></div>
-                <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent</h3><p>In every signed-in session: keys, clipboard, drag, rename.</p><small>CsvCopAgent.exe</small></div>
-                <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; firewall</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; Windows Firewall</small></div>
+                <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent</h3><p>In every signed-in session: keys, right-click, clipboard, drag, rename.</p><small>CsvCopAgent.exe</small></div>
+                <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; network filters</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; CSVCOP&rsquo;s filters in Windows</small></div>
               </div>
             </div>
           </div>
@@ -72,8 +72,8 @@
                 <div class="node n" style="grid-column: 1; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-server"/></svg></span><h3>The server, through the agent</h3><p>The group&rsquo;s policy arrives signed; the agent checks the signature, writes it down and reports back.</p><small>CsvCopAgent service</small></div>
                 <div class="node hub"><span class="ic"><svg class="i i-lg"><use href="#i-database"/></svg></span><h3>Settings &amp; logs</h3><p>Controls, USB list, network policy and licence, as the server published them: encrypted and machine-bound. Logs in plain text; events also go to the server.</p><small>C:\ProgramData\CsvCop Agent</small></div>
                 <div class="node" style="grid-column: 3; grid-row: 1;"><span class="ic"><svg class="i i-lg"><use href="#i-shield"/></svg></span><h3>The same watchdog</h3><p>Inside the agent service: runs as SYSTEM before sign-in, holds everything in place.</p><small>CsvCopAgent service</small></div>
-                <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent &amp; tray</h3><p>Keys, clipboard, drag and rename in every session; the tray shows the PC&rsquo;s state, with Sync now.</p><small>In every signed-in session</small></div>
-                <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; firewall</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; Windows Firewall</small></div>
+                <div class="node" style="grid-column: 1; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-eye"/></svg></span><h3>Session agent &amp; tray</h3><p>Keys, right-click, clipboard, drag and rename in every session; the tray shows the PC&rsquo;s state, with Sync now.</p><small>In every signed-in session</small></div>
+                <div class="node b" style="grid-column: 3; grid-row: 2;"><span class="ic"><svg class="i i-lg"><use href="#i-share"/></svg></span><h3>Windows policy &amp; network filters</h3><p>Where the controls and the network rules take effect.</p><small>Policy &middot; CSVCOP&rsquo;s filters in Windows</small></div>
               </div>
             </div>
           </div>
@@ -104,7 +104,7 @@
           <li><span class="n">2</span><span><b>Licence</b>The latest time seen is recorded, the licence checked.</span></li>
           <li><span class="n">3</span><span><b>Compliance check</b>Every applied control is read and compared.</span></li>
           <li><span class="n">4</span><span><b>Restore</b>Anything that differs is put back, and logged.</span></li>
-          <li class="b"><span class="n">5</span><span><b>Network policy</b>The firewall is held to the policy; refusals recorded.</span></li>
+          <li class="b"><span class="n">5</span><span><b>Network policy</b>The network filters are held to the policy; refusals recorded.</span></li>
           <li><span class="n">6</span><span><b>Backup</b>The protected copy of the master is refreshed.</span></li>
         </ol>
         <p class="cycle-note" data-reveal="up"><svg class="i"><use href="#i-server"/></svg><span>In the Network Edition the agent runs the same cycle. It also reports to the server whenever something changes, and listens for the next publication.</span></p>
@@ -187,7 +187,7 @@
             <tr><td>Protection of records <span class="ref">11.10 (c)</span></td><td>Encrypted, machine-bound masters; only named programs may send data off the PC.</td><td><span class="tag-both">Both</span></td></tr>
             <tr><td>Limited access <span class="ref">11.10 (d)</span></td><td>Windows policy and password-policy accounts; incoming connections can be refused. On the server, staff sign in with a password and an authenticator app, and five wrong attempts lock the account.</td><td><span class="tag-both">Both</span></td></tr>
             <tr><td>Audit trails <span class="ref">11.10 (e)</span></td><td>Every change, tamper event, blocked attempt and refused connection, with the account. The server keeps one hash-chained history of every PC; verifying the chain shows that nothing was altered.</td><td><span class="tag-both">Both</span></td></tr>
-            <tr><td>Operational checks <span class="ref">11.10 (f)</span></td><td>Controls and firewall rules put back every 30 seconds.</td><td><span class="tag-both">Both</span></td></tr>
+            <tr><td>Operational checks <span class="ref">11.10 (f)</span></td><td>Controls and network rules put back every 30 seconds.</td><td><span class="tag-both">Both</span></td></tr>
             <tr><td>Authority checks <span class="ref">11.10 (g)</span></td><td>Only CSVCOP administrators change the lockdown, re-entering their password; on the server, only staff accounts publish.</td><td><span class="tag-both">Both</span></td></tr>
             <tr><td>Device checks <span class="ref">11.10 (h)</span></td><td>USB storage allowed by hardware identity, or not at all.</td><td><span class="tag-both">Both</span></td></tr>
             <tr><td>Signature manifestation <span class="ref">11.50</span></td><td>Each publication records the signer&rsquo;s name, the date and time, and the meaning: published, or committed, with the reason given.</td><td><span class="tag-n">Network</span></td></tr>

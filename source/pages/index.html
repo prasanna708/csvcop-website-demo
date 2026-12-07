@@ -74,7 +74,7 @@
         </div>
         <div data-reveal="tilt">
           <div class="tab-panel" role="tabpanel" id="tour-pc" aria-labelledby="tour-tab-pc">
-            [[carousel items="dashboard|a|Dashboard|Compliance, alerts and the network at a glance.||ms-observed-traffic|b|Observed traffic|What the PC really talks to, allowed and blocked.||configure-controls|a|Configure Controls|97 numbered controls, each switched on by itself.||ms-rules|b|Rules|By program, address, port and protocol, with schedules.||usb-control|a|USB Control|Only the devices your instruments need.||ms-restrictions|b|Restrictions|In force at once, five minutes to commit.||report-control-changes|a|Control Change History|Who changed what, when and why.||report-network-activity|b|Micro-segmentation Activity|Every refused connection, on record."]]
+            [[carousel items="dashboard|a|Dashboard|Compliance, alerts and the network at a glance.||ms-observed-traffic|b|Observed traffic|What the PC really talks to, allowed and blocked.||configure-controls|a|Configure Controls|96 numbered controls, each switched on by itself.||ms-rules|b|Rules|By program, address, port and protocol, with schedules.||usb-control|a|USB Control|Only the devices your instruments need.||ms-restrictions|b|Restrictions|In force at once, five minutes to commit.||report-control-changes|a|Control Change History|Who changed what, when and why.||report-network-activity|b|Micro-segmentation Activity|Every refused connection, on record."]]
           </div>
           <div class="tab-panel" role="tabpanel" id="tour-server" aria-labelledby="tour-tab-server" hidden>
             [[carousel label="Pages of the CSVCOP Network Edition server" items="ne-dashboard|n|Dashboard|Ten PCs: protected, online, needing attention.||ne-machines|n|Machines|Every PC, its group, its protection and its agent.||ne-policies|a|Control policies|One per group: which controls, which USB devices.||ne-policy-publish|a|Publish|What changes, who gets it, and your signature.||ne-network-rules|b|Network rules|A network policy per group, rule by rule.||ne-publication|b|A provisional change|In force on every PC on trial: commit it, or they all go back.||ne-observed|b|Observed traffic|What the group's PCs really connect to.||ne-history|n|History|Everything that happened, chained; verify the chain."]]
@@ -82,7 +82,7 @@
         </div>
       </div>
       <div class="stats" data-stagger style="margin-top: clamp(64px, 8vw, 96px);">
-        <div class="stat"><b data-count="97">97</b><span>security controls</span></div>
+        <div class="stat"><b data-count="96">96</b><span>security controls</span></div>
         <div class="stat"><b data-count="30" data-suffix=" s">30 s</b><span>to put a change back</span></div>
         <div class="stat"><b data-count="5" data-suffix=" min">5 min</b><span>to commit a network change</span></div>
         <div class="stat"><b>0</b><span>internet connections needed</span></div>
@@ -133,7 +133,7 @@
       <div class="cards three" data-stagger>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-lock"/></svg></span><h3>Limited access</h3><p>Windows policy, and CSVCOP accounts with a password policy. Staff on the server sign in with an authenticator app too.</p><span class="ref">&sect; 11.10 (d)</span></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-file"/></svg></span><h3>Audit trails</h3><p>Every change, tamper event and refused connection, with the account. On the server, one hash-chained history.</p><span class="ref">&sect; 11.10 (e)</span></div>
-        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Operational checks</h3><p>Controls and firewall rules put back every 30 seconds, on every PC.</p><span class="ref">&sect; 11.10 (f)</span></div>
+        <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-refresh"/></svg></span><h3>Operational checks</h3><p>Controls and network rules put back every 30 seconds, on every PC.</p><span class="ref">&sect; 11.10 (f)</span></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-user-check"/></svg></span><h3>Authority checks</h3><p>Only CSVCOP administrators change the lockdown, re-entering their password; on the server, only staff publish.</p><span class="ref">&sect; 11.10 (g)</span></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-drive"/></svg></span><h3>Device checks</h3><p>USB storage allowed by hardware identity, or not at all.</p><span class="ref">&sect; 11.10 (h)</span></div>
         <div class="tile"><span class="ic"><svg class="i i-lg"><use href="#i-edit"/></svg></span><h3>Electronic signatures</h3><p>Every publication signed: the name, the date and time, the meaning and the reason, linked to what it signs.</p><span class="ref">&sect; 11.50 &middot; &sect; 11.70</span> <span class="tag-n">Network Edition</span></div>
